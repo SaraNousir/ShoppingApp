@@ -25,7 +25,7 @@ class _SignUpState extends State<SignUp> {
         centerTitle: true,
         title: Text(
           "Sign Up",
-          style: TextStyle(color: const Color.fromARGB(255, 253, 218, 250)),
+          style: TextStyle(color: const Color.fromARGB(255, 255, 234, 253)),
         ),
       ),
       body: Form(
@@ -125,7 +125,9 @@ class _SignUpState extends State<SignUp> {
                               Navigator.pushReplacement(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => AppContant(),
+                                  builder: (context) => AppContant(
+                                    username: emailController.text,
+                                  ),
                                 ),
                               );
                             },

@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:shopping_app/app_pages/about_us.dart';
+import 'package:shopping_app/app_pages/contact_us.dart';
+import 'package:shopping_app/app_pages/help.dart';
 import 'package:shopping_app/app_pages/home.dart';
+import 'package:shopping_app/app_pages/my_cart.dart';
+import 'package:shopping_app/app_pages/my_prev_orders.dart';
 import 'package:shopping_app/app_pages/profile.dart';
 import 'package:shopping_app/app_pages/settings.dart';
 import 'package:shopping_app/first_page.dart';
 
 class AppContant extends StatefulWidget {
-  const AppContant({super.key});
+  final String username;
+  const AppContant({super.key, required this.username});
 
   @override
   State<AppContant> createState() => _AppContantState();
@@ -13,7 +19,13 @@ class AppContant extends StatefulWidget {
 
 class _AppContantState extends State<AppContant> {
   int selectedindx = 0;
-  List<Widget> pages = [Home(), Profile(), Settings()];
+  late List<Widget> pages;
+  @override
+  void initState() {
+    super.initState();
+    pages = [Home(), Profile(username: widget.username), Settings()];
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -25,6 +37,12 @@ class _AppContantState extends State<AppContant> {
           children: [
             SizedBox(height: 200),
             ListTile(
+              onTap: () {
+                Navigator.pop(context);
+                setState(() {
+                  selectedindx = 1;
+                });
+              },
               leading: Icon(Icons.circle),
               title: Text(
                 "Profile",
@@ -33,6 +51,13 @@ class _AppContantState extends State<AppContant> {
               trailing: Icon(Icons.person_2_rounded),
             ),
             ListTile(
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => MyCart()),
+                );
+              },
               leading: Icon(Icons.circle),
               title: Text(
                 "My Cart",
@@ -42,6 +67,13 @@ class _AppContantState extends State<AppContant> {
             ),
             ListTile(
               leading: Icon(Icons.circle),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => MyPrevOrders()),
+                );
+              },
               title: Text(
                 "My Prev Orders",
                 style: TextStyle(color: const Color.fromRGBO(123, 72, 133, 1)),
@@ -49,6 +81,13 @@ class _AppContantState extends State<AppContant> {
               trailing: Icon(Icons.replay_circle_filled_outlined),
             ),
             ListTile(
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => Help()),
+                );
+              },
               leading: Icon(Icons.circle),
               title: Text(
                 "Help",
@@ -57,6 +96,13 @@ class _AppContantState extends State<AppContant> {
               trailing: Icon(Icons.help),
             ),
             ListTile(
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => AboutUs()),
+                );
+              },
               leading: Icon(Icons.circle),
               title: Text(
                 "About Us",
@@ -65,13 +111,20 @@ class _AppContantState extends State<AppContant> {
               trailing: Icon(Icons.info),
             ),
             ListTile(
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => ContactUs()),
+                );
+              },
               leading: Icon(Icons.circle),
               title: Text(
-                "Contact us",
+                "Contact Us",
                 style: TextStyle(color: const Color.fromRGBO(123, 72, 133, 1)),
               ),
               subtitle: Text(
-                "Conact info",
+                "Conact Info",
                 style: TextStyle(color: const Color.fromRGBO(123, 72, 133, 1)),
               ),
               trailing: Icon(Icons.contact_mail),

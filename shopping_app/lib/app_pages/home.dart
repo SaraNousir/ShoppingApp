@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'my_cart.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -16,66 +17,81 @@ class _HomeState extends State<Home> {
     {"image": "assets/Skirt6.jpeg", "text": "Chic & Playful"},
     {"image": "assets/Dress9.jpeg", "text": "Morning Glamour"},
   ];
-  final List<Map<String, String>> products = [
+  final List<Map<String, dynamic>> products = [
     {
       "image": "assets/Dress3.jpeg",
-      "name": "Morning Glamour-Blue Dress\nPrice: 1000 L.E",
+      "name": "Morning Glamour-Blue Dress",
+      "price": 1000,
     },
     {
       "image": "assets/Dress6.jpeg",
-      "name": "Morning Glamour-Rose Dress\nPrice: 1000 L.E",
+      "name": "Morning Glamour-Rose Dress",
+      "price": 1000,
     },
     {
       "image": "assets/Dress10.jpeg",
-      "name": "Elegant Dress Collection-Red Dress\nPrice: 2000 L.E",
+      "name": "Elegant Dress Collection-Red Dress",
+      "price": 2000,
     },
     {
       "image": "assets/Dress8.jpeg",
-      "name": "Elegant Dress Collection-Olive Green Dress\nPrice: 2000 L.E",
+      "name": "Elegant Dress Collection-Olive Green Dress",
+      "price": 2000,
     },
     {
       "image": "assets/Blouse1.jpeg",
-      "name": "New Arrival Styles-Brown Blouse\nPrice: 700 L.E",
+      "name": "New Arrival Styles-Brown Blouse",
+      "price": 700,
     },
     {
       "image": "assets/Blouse6.jpeg",
-      "name": "New Arrival Styles-Cream Blouse\nPrice: 700 L.E",
+      "name": "New Arrival Styles-Cream Blouse",
+      "price": 700,
     },
     {
       "image": "assets/Blouse5.jpeg",
-      "name": "New Arrival Styles-Yellow Blouse\nPrice: 700 L.E",
+      "name": "New Arrival Styles-Yellow Blouse",
+      "price": 700,
     },
     {
       "image": "assets/Blouse3.jpeg",
-      "name": "New Arrival Styles-Lily Blouse\nPrice: 700 L.E",
+      "name": "New Arrival Styles-Lily Blouse",
+      "price": 700,
     },
     {
       "image": "assets/Blouse7.jpeg",
-      "name": "New Arrival Styles-Off White Blouse\nPrice: 700 L.E",
+      "name": "New Arrival Styles-Off White Blouse",
+      "price": 700,
     },
     {
       "image": "assets/Skirt8.jpeg",
-      "name": "Chic & Playful-Pink & White Skirt\nPrice: 500 L.E",
+      "name": "Chic & Playful-Pink & White Skirt",
+      "price": 500,
     },
     {
       "image": "assets/Skirt7.jpeg",
-      "name": "Chic & Playful-Black Skirt\nPrice: 500 L.E",
+      "name": "Chic & Playful-Black Skirt",
+      "price": 500,
     },
     {
       "image": "assets/Skirt4.jpeg",
-      "name": "Chic & Playful-Printed Skirt\nPrice: 500 L.E",
+      "name": "Chic & Playful-Printed Skirt",
+      "price": 500,
     },
     {
       "image": "assets/Skirt9.jpeg",
-      "name": "Chic & Playful-Printed Skirt\nPrice: 500 L.E",
+      "name": "Chic & Playful-Printed Skirt",
+      "price": 500,
     },
     {
       "image": "assets/Skirt1.jpeg",
-      "name": "Chic & Playful-Rose Skirt\nPrice: 500 L.E",
+      "name": "Chic & Playful-Rose Skirt",
+      "price": 500,
     },
     {
       "image": "assets/Skirt3.jpeg",
-      "name": "Chic & Playful-Red Skirt\nPrice: 500 L.E",
+      "name": "Chic & Playful-Red Skirt",
+      "price": 500,
     },
   ];
   @override
@@ -229,8 +245,18 @@ class _HomeState extends State<Home> {
                           style: TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ),
+                      Text(
+                        "Price: ${products[index]["price"]!}",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
                       IconButton(
                         onPressed: () {
+                          setState(() {
+                            cartItems.add({
+                              "name": products[index]["name"],
+                              "price": products[index]["price"],
+                            });
+                          });
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
