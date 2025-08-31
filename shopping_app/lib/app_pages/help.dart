@@ -11,9 +11,7 @@ class _HelpState extends State<Help> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 253, 207, 223),
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(255, 240, 145, 176),
         centerTitle: true,
         title: Text(
           "StyleHub",

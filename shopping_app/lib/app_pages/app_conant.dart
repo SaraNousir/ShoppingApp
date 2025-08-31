@@ -1,3 +1,5 @@
+//import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:shopping_app/app_pages/about_us.dart';
 import 'package:shopping_app/app_pages/contact_us.dart';
@@ -29,10 +31,9 @@ class _AppContantState extends State<AppContant> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 253, 207, 223),
       drawer: Container(
+        color: Theme.of(context).drawerTheme.backgroundColor,
         width: MediaQuery.of(context).size.width * 0.8,
-        color: const Color.fromRGBO(241, 186, 214, 1),
         child: ListView(
           children: [
             SizedBox(height: 200),
@@ -45,7 +46,7 @@ class _AppContantState extends State<AppContant> {
               },
               leading: Icon(Icons.circle),
               title: Text(
-                "Profile",
+                tr("profile"),
                 style: TextStyle(color: const Color.fromRGBO(123, 72, 133, 1)),
               ),
               trailing: Icon(Icons.person_2_rounded),
@@ -60,7 +61,7 @@ class _AppContantState extends State<AppContant> {
               },
               leading: Icon(Icons.circle),
               title: Text(
-                "My Cart",
+                tr("cart"),
                 style: TextStyle(color: const Color.fromRGBO(123, 72, 133, 1)),
               ),
               trailing: Icon(Icons.shopping_basket),
@@ -75,7 +76,7 @@ class _AppContantState extends State<AppContant> {
                 );
               },
               title: Text(
-                "My Prev Orders",
+                tr("prev"),
                 style: TextStyle(color: const Color.fromRGBO(123, 72, 133, 1)),
               ),
               trailing: Icon(Icons.replay_circle_filled_outlined),
@@ -90,7 +91,7 @@ class _AppContantState extends State<AppContant> {
               },
               leading: Icon(Icons.circle),
               title: Text(
-                "Help",
+                tr("help"),
                 style: TextStyle(color: const Color.fromRGBO(123, 72, 133, 1)),
               ),
               trailing: Icon(Icons.help),
@@ -105,7 +106,7 @@ class _AppContantState extends State<AppContant> {
               },
               leading: Icon(Icons.circle),
               title: Text(
-                "About Us",
+                tr("about"),
                 style: TextStyle(color: const Color.fromRGBO(123, 72, 133, 1)),
               ),
               trailing: Icon(Icons.info),
@@ -120,11 +121,11 @@ class _AppContantState extends State<AppContant> {
               },
               leading: Icon(Icons.circle),
               title: Text(
-                "Contact Us",
+                tr("contact"),
                 style: TextStyle(color: const Color.fromRGBO(123, 72, 133, 1)),
               ),
               subtitle: Text(
-                "Conact Info",
+                tr("contac info"),
                 style: TextStyle(color: const Color.fromRGBO(123, 72, 133, 1)),
               ),
               trailing: Icon(Icons.contact_mail),
@@ -140,7 +141,7 @@ class _AppContantState extends State<AppContant> {
               },
               leading: Icon(Icons.circle),
               title: Text(
-                "Log out",
+                tr("log out"),
                 style: TextStyle(color: const Color.fromRGBO(123, 72, 133, 1)),
               ),
               trailing: Icon(Icons.logout),
@@ -149,10 +150,9 @@ class _AppContantState extends State<AppContant> {
         ),
       ),
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(255, 240, 145, 176),
         centerTitle: true,
         title: Text(
-          "StyleHub",
+          tr("stylehub"),
           style: TextStyle(color: const Color.fromARGB(255, 253, 218, 250)),
         ),
       ),
@@ -161,9 +161,15 @@ class _AppContantState extends State<AppContant> {
         currentIndex: selectedindx,
         onTap: onitemtap,
         items: [
-          BottomNavigationBarItem(label: "Home", icon: Icon(Icons.home)),
-          BottomNavigationBarItem(label: "Profile", icon: Icon(Icons.person)),
-          BottomNavigationBarItem(label: "Setings", icon: Icon(Icons.settings)),
+          BottomNavigationBarItem(label: tr("home"), icon: Icon(Icons.home)),
+          BottomNavigationBarItem(
+            label: tr("profile"),
+            icon: Icon(Icons.person),
+          ),
+          BottomNavigationBarItem(
+            label: tr("settings"),
+            icon: Icon(Icons.settings),
+          ),
         ],
       ),
     );

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:shopping_app/app_pages/app_conant.dart';
 
@@ -16,12 +17,10 @@ class _SignInState extends State<SignIn> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 253, 207, 223),
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(255, 240, 145, 176),
         centerTitle: true,
         title: Text(
-          "Sign In",
+          tr("sign in"),
           style: TextStyle(color: const Color.fromARGB(255, 255, 234, 253)),
         ),
       ),
@@ -35,13 +34,13 @@ class _SignInState extends State<SignIn> {
                 controller: emailController,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter your email';
+                    return tr("wrong email");
                   } else if (!value.contains("@")) {
-                    return "Email must contain @";
+                    return tr("wrong @");
                   }
                   return null;
                 },
-                decoration: InputDecoration(labelText: ("Email")),
+                decoration: InputDecoration(labelText: (tr("email"))),
               ),
             ),
             Padding(
@@ -51,12 +50,12 @@ class _SignInState extends State<SignIn> {
                 controller: passController,
                 validator: (value) {
                   if (value != null && value.length < 6) {
-                    return 'password must conain at lest 6 numbers or characters';
+                    return tr("wrong pass");
                   }
                   return null;
                 },
                 decoration: InputDecoration(
-                  labelText: ("Password"),
+                  labelText: (tr("pass")),
                   suffixIcon: IconButton(
                     onPressed: () {
                       toggledpassword();
@@ -72,7 +71,7 @@ class _SignInState extends State<SignIn> {
               onPressed: () {
                 if (_formKey.currentState!.validate()) {
                   SnackBar snackbar = SnackBar(
-                    content: Text("you are logged in successfully"),
+                    content: Text(tr("succ login")),
                     duration: Duration(seconds: 2),
                     action: SnackBarAction(label: "Ok", onPressed: () {}),
                   );
@@ -90,7 +89,7 @@ class _SignInState extends State<SignIn> {
                   });
                 }
               },
-              child: Text("Login"),
+              child: Text(tr("log in")),
             ),
           ],
         ),

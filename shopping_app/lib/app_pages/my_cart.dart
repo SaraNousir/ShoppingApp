@@ -21,9 +21,7 @@ class _MyCartState extends State<MyCart> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 253, 207, 223),
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(255, 240, 145, 176),
         centerTitle: true,
         title: Text(
           "StyleHub",
@@ -76,7 +74,7 @@ class _MyCartState extends State<MyCart> {
                               });
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text("Item removed from cart ✔️"),
+                                  content: Text("Item removed from cart ✅"),
                                 ),
                               );
                             },
@@ -95,7 +93,7 @@ class _MyCartState extends State<MyCart> {
           Container(
             padding: EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).drawerTheme.backgroundColor,
               boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 6)],
             ),
             child: Row(
@@ -108,7 +106,7 @@ class _MyCartState extends State<MyCart> {
                 ElevatedButton(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text("Checkout pressed ✔️")),
+                      SnackBar(content: Text("Checkout Done Successfully ✅")),
                     );
                   },
                   style: ElevatedButton.styleFrom(

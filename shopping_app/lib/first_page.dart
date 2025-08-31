@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:shopping_app/logindata/sign_in.dart';
 import 'package:shopping_app/logindata/sign_up.dart';
+//import 'package:easy_localization/easy_localization.dart';
 
 class FirstPage extends StatefulWidget {
   const FirstPage({super.key});
@@ -13,12 +15,10 @@ class _FirstPageState extends State<FirstPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 253, 207, 223),
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(255, 240, 145, 176),
         centerTitle: true,
         title: Text(
-          "StyleHub",
+          tr("stylehub"),
           style: TextStyle(color: const Color.fromARGB(255, 255, 234, 253)),
         ),
       ),
@@ -49,7 +49,7 @@ class _FirstPageState extends State<FirstPage> {
           SizedBox(height: 10),
           Center(
             child: Text(
-              "Trendy. Stylish. Affordable.",
+              tr("qoute"),
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w500,
@@ -66,7 +66,7 @@ class _FirstPageState extends State<FirstPage> {
                 MaterialPageRoute(builder: (context) => SignIn()),
               );
             },
-            child: Text("Sign In"),
+            child: Text(tr("sign in")),
           ),
           SizedBox(height: 10),
           ElevatedButton(
@@ -76,7 +76,7 @@ class _FirstPageState extends State<FirstPage> {
                 MaterialPageRoute(builder: (context) => SignUp()),
               );
             },
-            child: Text("Sign Up"),
+            child: Text(tr("sign up")),
           ),
 
           SizedBox(height: 20),

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:shopping_app/app_pages/app_conant.dart';
 
@@ -19,12 +20,10 @@ class _SignUpState extends State<SignUp> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 253, 207, 223),
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(255, 240, 145, 176),
         centerTitle: true,
         title: Text(
-          "Sign Up",
+          tr("sign up"),
           style: TextStyle(color: const Color.fromARGB(255, 255, 234, 253)),
         ),
       ),
@@ -38,11 +37,11 @@ class _SignUpState extends State<SignUp> {
                 controller: fullName,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter your Name';
+                    return tr("enter name");
                   }
                   return null;
                 },
-                decoration: InputDecoration(labelText: ("Full Name")),
+                decoration: InputDecoration(labelText: (tr("name"))),
               ),
             ),
             Padding(
@@ -51,13 +50,13 @@ class _SignUpState extends State<SignUp> {
                 controller: emailController,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter your email';
+                    return tr("wrong email");
                   } else if (!value.contains("@")) {
-                    return "Email must contain @";
+                    return tr("wrong @");
                   }
                   return null;
                 },
-                decoration: InputDecoration(labelText: ("Email")),
+                decoration: InputDecoration(labelText: (tr("email"))),
               ),
             ),
             Padding(
@@ -67,12 +66,12 @@ class _SignUpState extends State<SignUp> {
                 controller: passController,
                 validator: (value) {
                   if (value != null && value.length < 6) {
-                    return 'password must conain at lest 6 numbers or characters';
+                    return tr("wrong pass");
                   }
                   return null;
                 },
                 decoration: InputDecoration(
-                  labelText: ("Password"),
+                  labelText: (tr("pass")),
                   suffixIcon: IconButton(
                     onPressed: () {
                       toggledpassword();
@@ -91,12 +90,12 @@ class _SignUpState extends State<SignUp> {
                 controller: passConfirm,
                 validator: (value) {
                   if (value != null && value != passController.text) {
-                    return 'Must match your Password';
+                    return tr("match pass");
                   }
                   return null;
                 },
                 decoration: InputDecoration(
-                  labelText: ("Confirm Password"),
+                  labelText: (tr("conf pass")),
                   suffixIcon: IconButton(
                     onPressed: () {
                       toconfirm();
@@ -115,10 +114,8 @@ class _SignUpState extends State<SignUp> {
                     context: context,
                     builder: (context) {
                       return AlertDialog(
-                        title: Text("Success"),
-                        content: Text(
-                          "Your account has been created successfully!",
-                        ),
+                        title: Text(tr("success")),
+                        content: Text(tr("acc created")),
                         actions: [
                           TextButton(
                             onPressed: () {
@@ -131,7 +128,7 @@ class _SignUpState extends State<SignUp> {
                                 ),
                               );
                             },
-                            child: Text("Close"),
+                            child: Text(tr("close")),
                           ),
                         ],
                       );
@@ -139,7 +136,7 @@ class _SignUpState extends State<SignUp> {
                   );
                 }
               },
-              child: Text("Login"),
+              child: Text(tr("log in")),
             ),
           ],
         ),

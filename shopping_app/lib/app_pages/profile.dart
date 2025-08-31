@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class Profile extends StatefulWidget {
@@ -19,7 +20,6 @@ class _ProfileState extends State<Profile> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 253, 207, 223),
       body: ListView(
         children: [
           Padding(
@@ -42,17 +42,17 @@ class _ProfileState extends State<Profile> {
                   );
 
                   return AlertDialog(
-                    title: Text("Edit Profile"),
+                    title: Text(tr("email button")),
                     content: TextField(
                       controller: controller,
-                      decoration: InputDecoration(labelText: "Enter new Email"),
+                      decoration: InputDecoration(labelText: tr("enter email")),
                     ),
                     actions: [
                       TextButton(
                         onPressed: () {
                           Navigator.pop(context);
                         },
-                        child: Text("Cancel"),
+                        child: Text(tr("cancel")),
                       ),
                       TextButton(
                         onPressed: () {
@@ -61,7 +61,7 @@ class _ProfileState extends State<Profile> {
                           });
                           Navigator.pop(context);
                         },
-                        child: Text("Save"),
+                        child: Text(tr("save")),
                       ),
                     ],
                   );
@@ -75,7 +75,7 @@ class _ProfileState extends State<Profile> {
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Text(
-              "Email : $_editedUsername",
+              "${tr("email")}$_editedUsername",
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
           ),
@@ -105,10 +105,7 @@ class _ProfileState extends State<Profile> {
                 ),
                 SizedBox(width: 10),
                 Expanded(
-                  child: Text(
-                    "123 Nile Street, Cairo, Egypt",
-                    style: TextStyle(fontSize: 16),
-                  ),
+                  child: Text(tr("add"), style: TextStyle(fontSize: 16)),
                 ),
               ],
             ),

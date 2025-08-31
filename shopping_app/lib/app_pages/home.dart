@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'my_cart.dart';
 
@@ -12,10 +13,10 @@ class _HomeState extends State<Home> {
   final PageController _controller = PageController();
   int _currentPage = 0;
   final List<Map<String, String>> slides = [
-    {"image": "assets/Dress11.jpeg", "text": "Elegant Dress Collection"},
-    {"image": "assets/Blouse4.jpeg", "text": "New Arrival Styles"},
-    {"image": "assets/Skirt6.jpeg", "text": "Chic & Playful"},
-    {"image": "assets/Dress9.jpeg", "text": "Morning Glamour"},
+    {"image": "assets/Dress11.jpeg", "text": tr("elegant")},
+    {"image": "assets/Blouse4.jpeg", "text": tr("new")},
+    {"image": "assets/Skirt6.jpeg", "text": tr("chic")},
+    {"image": "assets/Dress9.jpeg", "text": tr("morning")},
   ];
   final List<Map<String, dynamic>> products = [
     {
@@ -97,14 +98,13 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 253, 207, 223),
       body: ListView(
         children: [
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Center(
               child: Text(
-                "Best Sellers",
+                tr("best sellers"),
                 style: TextStyle(
                   fontSize: 40,
                   color: const Color.fromRGBO(123, 72, 133, 1),
@@ -178,7 +178,7 @@ class _HomeState extends State<Home> {
                     curve: Curves.easeInOut,
                   );
                 },
-                child: Text("Prev"),
+                child: Text(tr("prev b")),
               ),
               SizedBox(width: 20),
               ElevatedButton(
@@ -188,7 +188,7 @@ class _HomeState extends State<Home> {
                     curve: Curves.easeInOut,
                   );
                 },
-                child: Text("Next"),
+                child: Text(tr("next")),
               ),
             ],
           ),
@@ -198,7 +198,7 @@ class _HomeState extends State<Home> {
             padding: const EdgeInsets.all(8.0),
             child: Center(
               child: Text(
-                "Products",
+                tr("products"),
                 style: TextStyle(
                   fontSize: 40,
                   color: const Color.fromRGBO(123, 72, 133, 1),
